@@ -1868,3 +1868,49 @@ html.has-cursor * {
         display: none;
     }
 }
+
+/* ---------- FOOTER: BIO LINK STRIP ---------- */
+.footer-bio {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 32px;
+    padding: 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.footer-bio-text {
+    display: grid;
+    gap: 6px;
+}
+
+.footer-bio-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.footer-bio-text p:last-child {
+    color: var(--muted);
+    font-size: var(--fs-small);
+    max-width: 40ch;
+}
+
+@media (max-width: 519px) {
+    .footer-bio .btn {
+        width: 100%;
+    }
+}
+
+@media (min-width: 720px) {
+    .footer-bio {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 28px;
+    }
+}

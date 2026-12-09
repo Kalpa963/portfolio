@@ -21,7 +21,7 @@
     "soundwave-live": "https://spotify-clone-eta-mocha.vercel.app/",
     "studymate-live": "https://study-mate-ai-pearl.vercel.app/",
     youtube: "https://youtube.com/@kalpajyotibaruah-g7b?si=VeQaPU1capL9uLNb",
-    whatsapp: "", // https://wa.me/91XXXXXXXXXX
+    whatsapp: "https://wa.me/916901648503",
     email: "", // you@example.com (no "mailto:" needed)
   };
 
