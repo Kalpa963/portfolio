@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===== SEO =====
+         FILL: replace https://YOUR-DOMAIN/ everywhere (canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt)
+         with your real workers.dev address, e.g. https://kalpa.workers.dev/ -->
+    <title>Kalpa | Freelance Web Designer &amp; Developer</title>
+    <meta name="description"
+        content="Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies. Let's discuss your project.">
+    <link rel="canonical" href="https://YOUR-DOMAIN/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0C0D10">
+    <meta name="author" content="Kalpa">
+
+    <!-- Social share card -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kalpa">
+    <meta property="og:title" content="Kalpa | Freelance Web Designer &amp; Developer">
+    <meta property="og:description"
+        content="Fast, mobile-first websites for local businesses, creators and agencies. One clear page, one clear action.">
+    <meta property="og:url" content="https://YOUR-DOMAIN/">
+    <meta property="og:image" content="https://YOUR-DOMAIN/assets/img/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+    <!-- Lets CSS animate things only when JS runs (no-JS visitors still see everything) -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Fonts: Bricolage Grotesque (headings), Figtree (body), JetBrains Mono (labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/sections.css">
+
+    <!-- Structured data (no fake ratings or reviews on purpose) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Kalpa",
+          "url": "https://YOUR-DOMAIN/"
+        },
+        {
+          "@type": "Person",
+          "name": "Kalpa",
+          "jobTitle": "Freelance Web Designer & Developer",
+          "url": "https://YOUR-DOMAIN/",
+          "description": "Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies.",
+          "knowsAbout": ["Web design", "Web development", "Landing pages", "Mobile-first design", "HTML", "CSS", "JavaScript", "React"],
+          "sameAs": []
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ==================================================
+         01. NAVBAR
+    =================================================== -->
+    <header class="site-header" id="top">
+        <nav class="nav" aria-label="Main navigation">
+
+            <a href="#top" class="logo" aria-label="Kalpa, back to top">KALPA<span>.</span></a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-contact>Let's talk</button>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"
+                    aria-label="Open menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main id="main">
+
+        <!-- ==================================================
+             02. HERO
+        =================================================== -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-grid">
+
+                    <div class="hero-text">
+
+                        <!-- The visible line "scrambles" in via JS; the sr-only copy is what screen readers and search engines read -->
+                        <p class="status-dot hero-fade" style="--d:0ms">
+                            <span class="sr-only">Freelance web designer &amp; developer · Working remotely</span>
+                            <span aria-hidden="true" data-scramble>Freelance web designer &amp; developer · Working
+                                remotely</span>
+                        </p>
+
+                        <h1 id="hero-title">
+                            <span class="w" style="--i:0"><span>Get</span></span>
+                            <span class="w" style="--i:1"><span>online</span></span>
+                            <span class="w" style="--i:2"><span>with</span></span>
+                            <span class="w" style="--i:3"><span>a</span></span>
+                            <span class="w" style="--i:4"><span>website</span></span>
+                            <span class="w" style="--i:5"><span>that</span></span>
+                            <span class="w accent" style="--i:6"><span>brings</span></span>
+                            <span class="w accent" style="--i:7"><span>in</span></span>
+                            <span class="w accent" style="--i:8"><span>customers.</span></span>
+                        </h1>
+
+                        <p class="hero-sub hero-fade" style="--d:600ms">
+                            Clean, fast, mobile-first websites for local businesses, creators and agencies.
+                            One clear action on every page: book, enquire or buy.
+                        </p>
+
+                        <div class="hero-actions hero-fade" style="--d:750ms">
+                            <button type="button" class="btn btn-primary" data-open-contact>
+                                Let's discuss your project <span class="arrow" aria-hidden="true">→</span>
+                            </button>
+                            <a href="#work" class="btn btn-secondary">See my work</a>
+                        </div>
+
+                        <!-- Live availability: text, dot colour and time are filled by main.js (settings at the top of main.js) -->
+                        <p class="avail hero-fade" style="--d:900ms" id="availability" data-state="online">
+                            <span class="avail-dot" aria-hidden="true"></span>
+                            <span id="avail-text">Open for new projects</span>
+                            <span class="avail-time" id="avail-time" aria-hidden="true"></span>
+                        </p>
+
+                    </div>
+
+                    <!-- Hero visual: replace the two images with your best screenshots -->
+                    <div class="pair pair--float hero-fade" style="--d:500ms">
+                        <div class="device device--laptop">
+                            <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <img src="assets/img/ruhi-desktop.webp" width="1600" height="1000"
+                                alt="Ruhi Bakehouse website shown on a laptop" fetchpriority="high">
+                        </div>
+                        <div class="device device--phone">
+                            <img src="assets/img/ruhi-mobile.webp" width="780" height="1688"
+                                alt="Ruhi Bakehouse website shown on a phone" fetchpriority="high">
+                        </div>
+                        <!-- Rotating seal: decorative only -->
+                        <div class="seal" aria-hidden="true">
+                            <svg class="seal-ring" viewBox="0 0 120 120" focusable="false">
+                                <defs>
+                                    <path id="seal-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+                                </defs>
+                                <text>
+                                    <textPath href="#seal-circle" textLength="283" lengthAdjust="spacing">DESIGN · BUILD
+                                        · LAUNCH · DESIGN · BUILD · LAUNCH ·</textPath>
+                                </text>
+                            </svg>
+                            <span class="seal-star">✳</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Typographic strip -->
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Local businesses</span><span class="star">✦</span>
+                    <span>Creators</span><span class="star">✦</span>
+                    <span>Agencies</span><span class="star">✦</span>
+                    <span>Consultants</span><span class="star">✦</span>
+                    <span>Small brands</span><span class="star">✦</span>
+                    <span>Local businesses</span><span class="star">✦</span>
+                    <span>Creators</span><span class="star">✦</span>
+                    <span>Agencies</span><span class="star">✦</span>
+                    <span>Consultants</span><span class="star">✦</span>
+                    <span>Small brands</span><span class="star">✦</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             03. WORK
+        =================================================== -->
+        <section class="section" id="work" aria-labelledby="work-title">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <p class="eyebrow">Selected work</p>
+                    <h2 id="work-title">Websites I've designed and built.</h2>
+                    <p class="section-sub">
+                        Each one is a complete site with a working form, mobile-first and tested on real phones.
+                        Three are self-initiated projects for fictional brands, built the way I'd build for a client.
+                    </p>
+                </div>
+
+                <!-- The 3 projects sit inside .project-stack so the cards can stack on scroll (desktop) -->
+                <div class="project-stack">
+
+                    <!-- Project 1: Ruhi Bakehouse -->
+                    <article class="project">
+                        <div class="project-visual reveal">
+                            <div class="pair">
+                                <div class="device device--laptop">
+                                    <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                                    <img src="assets/img/ruhi-desktop.webp" width="1600" height="1000"
+                                        alt="Ruhi Bakehouse website on desktop" loading="lazy">
+                                </div>
+                                <div class="device device--phone">
+                                    <img src="assets/img/ruhi-mobile.webp" width="780" height="1688"
+                                        alt="Ruhi Bakehouse website on a phone" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info reveal" style="--d:100ms">
+                            <div class="project-meta">
+                                <span class="project-index">01</span>
+                                <span class="tag">Self-initiated project</span>
+                            </div>
+                            <h3>Ruhi Bakehouse</h3>
+                            <p class="project-type">Local business website</p>
+                            <p>WhatsApp ordering and a custom-cake enquiry form for a neighbourhood bakery.</p>
+                            <ul class="chips" aria-label="Built with">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Order form</li>
+                            </ul>
+                            <!-- FILL: live link (see FILL-ME.md) -->
+                            <a href="#" data-fill="ruhi-live" class="btn btn-secondary" target="_blank"
+                                rel="noopener">Visit
+                                live site <span class="arrow" aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Kelvaro H1 -->
+                    <article class="project">
+                        <div class="project-visual reveal">
+                            <div class="pair">
+                                <div class="device device--laptop">
+                                    <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                                    <img src="assets/img/kelvaro-desktop.webp" width="1600" height="1000"
+                                        alt="Kelvaro H1 product landing page on desktop" loading="lazy">
+                                </div>
+                                <div class="device device--phone">
+                                    <img src="assets/img/kelvaro-mobile.webp" width="780" height="1688"
+                                        alt="Kelvaro H1 product landing page on a phone" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info reveal" style="--d:100ms">
+                            <div class="project-meta">
+                                <span class="project-index">02</span>
+                                <span class="tag">Self-initiated project</span>
+                            </div>
+                            <h3>Kelvaro H1</h3>
+                            <p class="project-type">Product landing page</p>
+                            <p>A premium headphone launch page where the chosen edition and colour carry into the order
+                                form.</p>
+                            <ul class="chips" aria-label="Built with">
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>Scroll animation</li>
+                            </ul>
+                            <!-- FILL: live link -->
+                            <a href="#" data-fill="kelvaro-live" class="btn btn-secondary" target="_blank"
+                                rel="noopener">Visit live site <span class="arrow" aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: NOVA -->
+                    <article class="project">
+                        <div class="project-visual reveal">
+                            <div class="pair">
+                                <div class="device device--laptop">
+                                    <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                                    <img src="assets/img/nova-desktop.webp" width="1600" height="1000"
+                                        alt="NOVA agency website on desktop" loading="lazy">
+                                </div>
+                                <div class="device device--phone">
+                                    <img src="assets/img/nova-mobile.webp" width="780" height="1688"
+                                        alt="NOVA agency website on a phone" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info reveal" style="--d:100ms">
+                            <div class="project-meta">
+                                <span class="project-index">03</span>
+                                <span class="tag">Self-initiated project</span>
+                            </div>
+                            <h3>NOVA</h3>
+                            <p class="project-type">Agency website</p>
+                            <p>A four-page site for a growth agency, built around a book-a-call flow.</p>
+                            <ul class="chips" aria-label="Built with">
+                                <li>React</li>
+                                <li>Vite</li>
+                                <li>Multi-page</li>
+                                <li>Booking form</li>
+                            </ul>
+                            <!-- FILL: live link -->
+                            <a href="#" data-fill="nova-live" class="btn btn-secondary" target="_blank"
+                                rel="noopener">Visit
+                                live site <span class="arrow" aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+
+                </div><!-- /.project-stack -->
+
+                <!-- Web apps -->
+                <div class="apps-head reveal">
+                    <p class="eyebrow">Also built</p>
+                    <h3>Web apps I've built.</h3>
+                </div>
+
+                <div class="apps-grid">
+                    <article class="app-card reveal">
+                        <div class="app-media">
+                            <img src="assets/img/soundwave.webp" width="1600" height="1000"
+                                alt="Soundwave music player web app" loading="lazy">
+                        </div>
+                        <div class="app-body">
+                            <h3>Soundwave</h3>
+                            <p>A music player web app built with vanilla JavaScript.</p>
+                            <!-- FILL: live link -->
+                            <a href="#" data-fill="soundwave-live" class="text-link" target="_blank" rel="noopener">Open
+                                app ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="app-card reveal" style="--d:100ms">
+                        <div class="app-media">
+                            <img src="assets/img/studymate.webp" width="1600" height="1000"
+                                alt="StudyMate AI study assistant app" loading="lazy">
+                        </div>
+                        <div class="app-body">
+                            <h3>StudyMate AI</h3>
+                            <p>An AI study assistant that turns notes and PDFs into summaries, quizzes and flashcards.
+                                Built with React and the Gemini API.</p>
+                            <!-- FILL: live link -->
+                            <a href="#" data-fill="studymate-live" class="text-link" target="_blank" rel="noopener">Open
+                                app ↗</a>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             04. PROBLEM
+        =================================================== -->
+        <section class="section problem" id="problem" aria-labelledby="problem-title">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <p class="eyebrow">Why it matters</p>
+                    <h2 id="problem-title">Starting online? Here's what usually goes wrong.</h2>
+                </div>
+
+                <div class="problem-grid">
+                    <div class="problem-item reveal">
+                        <span class="problem-num" aria-hidden="true">01</span>
+                        <h3>No website at all.</h3>
+                        <p>If people can't find you online, they often can't trust you or reach you, and they move on
+                            to the next business.</p>
+                    </div>
+                    <div class="problem-item reveal" style="--d:100ms">
+                        <span class="problem-num" aria-hidden="true">02</span>
+                        <h3>A weak, outdated site.</h3>
+                        <p>Slow on phones, hard to read, no clear way to contact you. It can cost you the customer it
+                            was meant to win.</p>
+                    </div>
+                    <div class="problem-item reveal" style="--d:200ms">
+                        <span class="problem-num" aria-hidden="true">03</span>
+                        <h3>Only social media.</h3>
+                        <p>Instagram and link-in-bio pages are rented space. A website is a home you control, with your
+                            offer, your work and a clear way to reach you.</p>
+                    </div>
+                </div>
+
+                <p class="problem-closer reveal">
+                    I help <span class="accent">local businesses, creators and agencies</span> take their first
+                    confident step online: one clear site, one clear action.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             05. SERVICES
+        =================================================== -->
+        <section class="section" id="services" aria-labelledby="services-title">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <p class="eyebrow">Services</p>
+                    <h2 id="services-title">What I build.</h2>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <span class="service-no">01</span>
+                        <h3>One-page website</h3>
+                        <p class="service-for">Local businesses &amp; portfolios</p>
+                        <p>Your services, contact details and a working enquiry form or WhatsApp button, all on one
+                            page.</p>
+                    </article>
+                    <article class="service-card reveal" style="--d:80ms">
+                        <span class="service-no">02</span>
+                        <h3>2–3 page website</h3>
+                        <p class="service-for">Agencies &amp; growing businesses</p>
+                        <p>Home, Services or Work, and a Contact or Book-a-call page, designed to feel like one
+                            story.</p>
+                    </article>
+                    <article class="service-card reveal" style="--d:160ms">
+                        <span class="service-no">03</span>
+                        <h3>Landing page</h3>
+                        <p class="service-for">Creators, consultants &amp; launches</p>
+                        <p>One page that explains your offer and gets people to book, sign up or buy.</p>
+                    </article>
+                    <article class="service-card reveal" style="--d:240ms">
+                        <span class="service-no">04</span>
+                        <h3>Website redesign</h3>
+                        <p class="service-for">Businesses with an old or weak site</p>
+                        <p>I fix what's confusing or slow and keep what already works.</p>
+                    </article>
+                </div>
+
+                <p class="services-note reveal">
+                    Monthly updates are available after launch. Not sure which fits?
+                    <button type="button" class="text-link" data-open-contact>Tell me about your project →</button>
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             06. PROCESS
+        =================================================== -->
+        <section class="section" id="process" aria-labelledby="process-title" style="padding-top:0">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <p class="eyebrow">Process</p>
+                    <h2 id="process-title">How we'll work.</h2>
+                </div>
+
+                <ol class="process-list" id="process-list">
+                    <li class="process-step reveal" data-step>
+                        <span class="process-dot" aria-hidden="true">01</span>
+                        <h3>Brief</h3>
+                        <p>A short WhatsApp chat about your goal, your customers and what you already have.</p>
+                    </li>
+                    <li class="process-step reveal" style="--d:100ms" data-step>
+                        <span class="process-dot" aria-hidden="true">02</span>
+                        <h3>Rough design</h3>
+                        <p>You see a simple layout first, so changes are quick and cheap.</p>
+                    </li>
+                    <li class="process-step reveal" style="--d:200ms" data-step>
+                        <span class="process-dot" aria-hidden="true">03</span>
+                        <h3>Build &amp; test</h3>
+                        <p>Mobile-first, and every form tested on real phones.</p>
+                    </li>
+                    <li class="process-step reveal" style="--d:300ms" data-step>
+                        <span class="process-dot" aria-hidden="true">04</span>
+                        <h3>Launch &amp; handover</h3>
+                        <p>Your live site, a short handover video and help with your first updates.</p>
+                    </li>
+                </ol>
+
+                <p class="process-chip reveal">One-page sites take about 7–10 working days. Larger sites are confirmed
+                    in the brief.</p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             07. ABOUT
+        =================================================== -->
+        <section class="section section-alt" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about-grid">
+
+                    <div class="about-photo reveal">
+                        <!-- FILL: replace assets/img/kalpa.webp with your photo (4:5 portrait works best) -->
+                        <img src="assets/img/kalpa.webp" width="800" height="1000" alt="Portrait of Kalpa"
+                            loading="lazy">
+                    </div>
+
+                    <div class="about-text reveal" style="--d:100ms">
+                        <p class="eyebrow">About</p>
+                        <h2 id="about-title">Hi, I'm Kalpa.</h2>
+                        <p>I'm a <strong>freelance web developer working remotely</strong> and a YouTube creator
+                            documenting my freelance journey. I build with HTML, CSS, JavaScript and React, test on
+                            real phones, and explain everything in plain language.</p>
+                        <p>I'm early in my freelance journey, so every project gets my full attention.</p>
+                        <ul class="chips" aria-label="Quick facts">
+                            <li>Remote</li>
+                            <li>HTML / CSS / JS + React</li>
+                            <li>YouTube creator</li>
+                        </ul>
+                        <div class="about-actions">
+                            <!-- FILL: YouTube channel link -->
+                            <a href="#" data-fill="youtube" class="btn btn-secondary" target="_blank"
+                                rel="noopener">Watch my channel <span class="arrow" aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             08. CTA
+        =================================================== -->
+        <section class="cta-wrap" id="contact" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta reveal">
+                    <p class="eyebrow">Let's work together</p>
+                    <h2 id="cta-title">Let's discuss your project.</h2>
+                    <p>Tell me what you need. I'll reply with a simple plan and a fixed scope.</p>
+                    <div class="cta-actions">
+                        <button type="button" class="btn btn-primary" data-open-contact>
+                            Let's discuss your project <span class="arrow" aria-hidden="true">→</span>
+                        </button>
+                        <!-- FILL: WhatsApp link, format https://wa.me/91XXXXXXXXXX -->
+                        <a href="#" data-fill="whatsapp" class="btn btn-secondary" target="_blank"
+                            rel="noopener">Message on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ==================================================
+         09. FOOTER
+    =================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+
+            <div class="footer-top">
+                <div class="footer-col footer-brand">
+                    <a href="#top" class="logo">KALPA<span>.</span></a>
+                    <p>Freelance web designer &amp; developer. Fast, mobile-first websites for local businesses,
+                        creators and agencies.</p>
+                </div>
+
+                <nav class="footer-col" aria-label="Footer navigation">
+                    <h4>Explore</h4>
+                    <a href="#work">Work</a>
+                    <a href="#services">Services</a>
+                    <a href="#process">Process</a>
+                    <a href="#about">About</a>
+                </nav>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <!-- FILL: WhatsApp, email, YouTube -->
+                    <a href="#" data-fill="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="mailto:" data-fill="email">Email</a>
+                    <a href="#" data-fill="youtube" target="_blank" rel="noopener">YouTube</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="year">2026</span> Kalpa · Guwahati, Assam, India</p>
+                <p>Self-initiated projects shown here use fictional brands.</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ==================================================
+         CONTACT DIALOG
+         Opened by any [data-open-contact].
+    =================================================== -->
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-inner">
+
+            <div class="dialog-head">
+                <h2 id="dialog-title">Let's discuss your project</h2>
+                <button type="button" class="dialog-close" data-close-contact aria-label="Close form">×</button>
+            </div>
+
+            <form class="dialog-form" id="contact-form" method="post" action="https://api.web3forms.com/submit">
+                <p class="dialog-sub">Tell me a little about what you need. I'll reply with a simple plan.</p>
+
+                <!-- FILL: paste your Web3Forms access key between the quotes -->
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="New project enquiry from portfolio">
+                <input type="hidden" name="from_name" value="Kalpa portfolio">
+                <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off"
+                    aria-hidden="true">
+
+                <div class="field">
+                    <label for="f-name">Name</label>
+                    <input type="text" id="f-name" name="name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="f-email">Email</label>
+                    <input type="email" id="f-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="f-type">What do you need?</label>
+                    <select id="f-type" name="project_type" required>
+                        <option value="" disabled selected>Choose one</option>
+                        <option>One-page website</option>
+                        <option>2–3 page website</option>
+                        <option>Landing page</option>
+                        <option>Website redesign</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="f-phone">WhatsApp / phone <span class="optional">(optional)</span></label>
+                    <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+                </div>
+                <div class="field">
+                    <label for="f-msg">About your project</label>
+                    <textarea id="f-msg" name="message" required></textarea>
+                </div>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                <button type="submit" class="btn btn-primary" id="form-submit">Send enquiry</button>
+            </form>
+
+            <div class="dialog-success" id="form-success" hidden>
+                <h3>Thank you.</h3>
+                <p class="dialog-sub">Your message is in. I'll get back to you soon.</p>
+                <button type="button" class="btn btn-secondary" data-close-contact>Close</button>
+            </div>
+
+        </div>
+    </dialog>
+
+    <!-- Custom cursor (desktop mouse only; main.js turns it on) -->
+    <div class="cursor" id="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+    <script src="js/main.js" defer></script>
+
+</body>
+
+</html>

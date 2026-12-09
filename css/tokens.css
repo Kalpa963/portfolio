@@ -1,0 +1,43 @@
+/* ==========================================================
+   TOKENS: colours, fonts, spacing. Change the look here.
+   ========================================================== */
+:root {
+    /* Colour */
+    --bg: #0C0D10;
+    --surface: #14161B;
+    --surface-2: #1B1E25;
+    --line: rgba(237, 234, 228, 0.12);
+    --line-strong: rgba(237, 234, 228, 0.24);
+    --text: #EDEAE4;
+    --muted: #9B9EA8;
+    --accent: #FFB74D;
+    --accent-ink: #1A1204;
+    --accent-glow: rgba(255, 183, 77, 0.16);
+
+    /* Fonts */
+    --font-display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    /* Type scale */
+    --fs-body: 1.0625rem;
+    --fs-small: 0.9375rem;
+    --fs-h1: clamp(2.5rem, 8vw, 5rem);
+    --fs-h2: clamp(2rem, 5.2vw, 3.5rem);
+    --fs-h3: clamp(1.375rem, 2.6vw, 1.75rem);
+
+    /* Layout */
+    --container: 1160px;
+    --gutter: 16px;
+    --section-y: clamp(64px, 10vw, 112px);
+    --radius: 16px;
+    --radius-lg: 24px;
+    --header-h: 72px;
+
+    /* Motion */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 720px) {
+    :root { --gutter: 32px; }
+}
