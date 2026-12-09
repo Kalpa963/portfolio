@@ -6,12 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- ===== SEO =====
-         FILL: replace https://YOUR-DOMAIN/ everywhere (canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt)
-         with your real workers.dev address, e.g. https://kalpa.workers.dev/ -->
+         Live address: https://portfolio.bykalpa.workers.dev/
+         (used in canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt) -->
     <title>Kalpa | Freelance Web Designer &amp; Developer</title>
     <meta name="description"
         content="Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies. Let's discuss your project.">
-    <link rel="canonical" href="https://YOUR-DOMAIN/">
+    <link rel="canonical" href="https://portfolio.bykalpa.workers.dev/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#0C0D10">
     <meta name="author" content="Kalpa">
@@ -22,8 +22,8 @@
     <meta property="og:title" content="Kalpa | Freelance Web Designer &amp; Developer">
     <meta property="og:description"
         content="Fast, mobile-first websites for local businesses, creators and agencies. One clear page, one clear action.">
-    <meta property="og:url" content="https://YOUR-DOMAIN/">
-    <meta property="og:image" content="https://YOUR-DOMAIN/assets/img/og.png">
+    <meta property="og:url" content="https://portfolio.bykalpa.workers.dev/">
+    <meta property="og:image" content="https://portfolio.bykalpa.workers.dev/assets/img/og.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,13 +50,13 @@
         {
           "@type": "WebSite",
           "name": "Kalpa",
-          "url": "https://YOUR-DOMAIN/"
+          "url": "https://portfolio.bykalpa.workers.dev/"
         },
         {
           "@type": "Person",
           "name": "Kalpa",
           "jobTitle": "Freelance Web Designer & Developer",
-          "url": "https://YOUR-DOMAIN/",
+          "url": "https://portfolio.bykalpa.workers.dev/",
           "description": "Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies.",
           "knowsAbout": ["Web design", "Web development", "Landing pages", "Mobile-first design", "HTML", "CSS", "JavaScript", "React"],
           "sameAs": []
@@ -211,7 +211,7 @@
                     </p>
                 </div>
 
-                <!-- The 3 projects sit inside .project-stack so the cards can stack on scroll (desktop) -->
+                <!-- The 3 projects sit inside .project-stack so the cards can stack on scroll (desktop + phone) -->
                 <div class="project-stack">
 
                     <!-- Project 1: Ruhi Bakehouse -->
@@ -457,37 +457,97 @@
 
         <!-- ==================================================
              06. PROCESS
+             Pinned on screen while you scroll: the current step is bright,
+             the other steps are lighter. main.js sets is-active / is-past.
         =================================================== -->
         <section class="section" id="process" aria-labelledby="process-title" style="padding-top:0">
             <div class="container">
 
-                <div class="section-head reveal">
-                    <p class="eyebrow">Process</p>
-                    <h2 id="process-title">How we'll work.</h2>
-                </div>
+                <div class="process-track" id="process-track">
+                    <div class="process-pin">
 
-                <ol class="process-list" id="process-list">
-                    <li class="process-step reveal" data-step>
-                        <span class="process-dot" aria-hidden="true">01</span>
-                        <h3>Brief</h3>
-                        <p>A short WhatsApp chat about your goal, your customers and what you already have.</p>
-                    </li>
-                    <li class="process-step reveal" style="--d:100ms" data-step>
-                        <span class="process-dot" aria-hidden="true">02</span>
-                        <h3>Rough design</h3>
-                        <p>You see a simple layout first, so changes are quick and cheap.</p>
-                    </li>
-                    <li class="process-step reveal" style="--d:200ms" data-step>
-                        <span class="process-dot" aria-hidden="true">03</span>
-                        <h3>Build &amp; test</h3>
-                        <p>Mobile-first, and every form tested on real phones.</p>
-                    </li>
-                    <li class="process-step reveal" style="--d:300ms" data-step>
-                        <span class="process-dot" aria-hidden="true">04</span>
-                        <h3>Launch &amp; handover</h3>
-                        <p>Your live site, a short handover video and help with your first updates.</p>
-                    </li>
-                </ol>
+                        <div class="section-head reveal">
+                            <p class="eyebrow">Process</p>
+                            <h2 id="process-title">How we'll work.</h2>
+                            <p class="process-count" aria-hidden="true">Step <span id="process-now">01</span> / 04</p>
+                        </div>
+
+                        <ol class="process-list" id="process-list">
+
+                            <li class="process-step is-active" data-step>
+                                <span class="process-dot" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path
+                                            d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5.1A8.5 8.5 0 1 1 21 11.5z" />
+                                    </svg>
+                                </span>
+                                <div class="process-body">
+                                    <span class="process-no">Step 01</span>
+                                    <h3>Brief</h3>
+                                    <div class="process-more">
+                                        <p>A short WhatsApp chat about your goal, your customers and what you already
+                                            have.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="process-step" data-step>
+                                <span class="process-dot" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z" />
+                                        <path d="M13.5 7.5l3 3" />
+                                    </svg>
+                                </span>
+                                <div class="process-body">
+                                    <span class="process-no">Step 02</span>
+                                    <h3>Rough design</h3>
+                                    <div class="process-more">
+                                        <p>You see a simple layout first, so changes are quick and cheap.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="process-step" data-step>
+                                <span class="process-dot" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M8 8l-4 4 4 4" />
+                                        <path d="M16 8l4 4-4 4" />
+                                        <path d="M13.5 5l-3 14" />
+                                    </svg>
+                                </span>
+                                <div class="process-body">
+                                    <span class="process-no">Step 03</span>
+                                    <h3>Build &amp; test</h3>
+                                    <div class="process-more">
+                                        <p>Mobile-first, and every form tested on real phones.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="process-step" data-step>
+                                <span class="process-dot" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                                        <path d="M21 3L10 14" />
+                                        <path d="M21 3l-7 18-4-7-7-4 18-7z" />
+                                    </svg>
+                                </span>
+                                <div class="process-body">
+                                    <span class="process-no">Step 04</span>
+                                    <h3>Launch &amp; handover</h3>
+                                    <div class="process-more">
+                                        <p>Your live site, a short handover video and help with your first updates.</p>
+                                    </div>
+                                </div>
+                            </li>
+
+                        </ol>
+
+                    </div>
+                </div><!-- /.process-track -->
 
                 <p class="process-chip reveal">One-page sites take about 7–10 working days. Larger sites are confirmed
                     in the brief.</p>
@@ -540,7 +600,12 @@
             <div class="container">
                 <div class="cta reveal">
                     <p class="eyebrow">Let's work together</p>
-                    <h2 id="cta-title">Let's discuss your project.</h2>
+                    <h2 id="cta-title">
+                        <span class="cw" style="--i:0"><span>Let's</span></span>
+                        <span class="cw" style="--i:1"><span>discuss</span></span>
+                        <span class="cw" style="--i:2"><span>your</span></span>
+                        <span class="cw" style="--i:3"><span>project.</span></span>
+                    </h2>
                     <p>Tell me what you need. I'll reply with a simple plan and a fixed scope.</p>
                     <div class="cta-actions">
                         <button type="button" class="btn btn-primary" data-open-contact>

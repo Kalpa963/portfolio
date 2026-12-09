@@ -1,8 +1,9 @@
 /* ==========================================================
    MAIN.JS
-   nav, reveal-on-scroll, process line, contact form, plus:
+   nav, reveal-on-scroll, pinned process steps, contact form, plus:
    text scramble, live availability, scroll-triggered "hover" on
-   phones, custom cursor, magnetic buttons, project tilt and a
+   phones, phone project stacking + scroll tilt, custom cursor,
+   magnetic buttons, project tilt, services glow and a
    scroll-speed marquee.
    Only transform/opacity are animated. Reduced-motion respected.
    ========================================================== */
@@ -39,6 +40,7 @@
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
   const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -144,11 +146,106 @@
   updateAvailability();
   setInterval(updateAvailability, 30000);
 
-  /* ---------- Header state + scroll progress ---------- */
+  /* ---------- Shared page parts ---------- */
   const header = $(".site-header");
   const progress = $("#scroll-progress");
-  const processList = $("#process-list");
 
+  /* ---------- PHONE: projects stack like on laptop + tilt while scrolling ----------
+     .can-stack is added only when the tallest card fits on the screen,
+     otherwise its bottom (the button) would be cut off. */
+  const stack = $(".project-stack");
+  const projects = stack ? $$(".project", stack) : [];
+  const wideMQ = window.matchMedia("(min-width: 900px)");
+  const scrollTilt = !finePointer && !reduceMotion; // touch devices: tilt follows your scrolling
+  let stackWidth = 0;
+
+  function checkStack(force) {
+    if (!stack) return;
+    // Only re-check when the width changes (the phone's URL bar moving must not toggle stacking)
+    if (!force && window.innerWidth === stackWidth) return;
+    stackWidth = window.innerWidth;
+    if (wideMQ.matches) {
+      stack.classList.remove("can-stack"); // laptop/desktop: CSS handles it
+      return;
+    }
+    const tallest = Math.max(0, ...projects.map((p) => p.offsetHeight));
+    const need = tallest + header.offsetHeight + 10 + 28 + 12;
+    stack.classList.toggle(
+      "can-stack",
+      !reduceMotion && need <= window.innerHeight,
+    );
+  }
+
+  if (scrollTilt) {
+    $$(".project-visual .pair").forEach((p) => p.classList.add("is-tilting"));
+  }
+
+  function updateProjectFx() {
+    if (!projects.length || reduceMotion) return;
+    const vh = window.innerHeight;
+    const headerH = header.offsetHeight;
+    const stacking = stack.classList.contains("can-stack");
+
+    projects.forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+
+      // Tilt: strongest while the card enters from below, flat once it is in place
+      if (scrollTilt) {
+        const pair = $(".pair", card);
+        if (pair) {
+          const stickTop = headerH + 10 + i * 14;
+          const enter = clamp((r.top - stickTop) / (vh * 0.55), 0, 1);
+          const dir = i % 2 ? -1 : 1;
+          pair.style.setProperty("--ry", (enter * 12 * dir).toFixed(2) + "deg");
+          pair.style.setProperty("--rx", (enter * -8).toFixed(2) + "deg");
+        }
+      }
+
+      // Depth: the card slightly shrinks when the next one slides over it
+      if (stacking && projects[i + 1]) {
+        const rn = projects[i + 1].getBoundingClientRect();
+        const k = clamp((r.bottom - rn.top) / (r.height * 0.9), 0, 1);
+        card.style.setProperty("--cover", k.toFixed(3));
+      }
+    });
+  }
+
+  checkStack(true);
+  window.addEventListener("resize", () => checkStack(false));
+  window.addEventListener("load", () => checkStack(true));
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(() => checkStack(true));
+
+  /* ---------- Process: pinned, current step is bright ---------- */
+  const processTrack = $("#process-track");
+  const processList = $("#process-list");
+  const processNow = $("#process-now");
+  const processSteps = processList ? $$("[data-step]", processList) : [];
+  let processIdx = -1;
+
+  // Reduced motion: no pinning, all steps fully visible
+  if (processTrack && reduceMotion) processTrack.classList.add("is-static");
+
+  function updateProcess() {
+    if (!processTrack || reduceMotion || !processSteps.length) return;
+    const pin = processTrack.firstElementChild;
+    const r = processTrack.getBoundingClientRect();
+    const dist = r.height - pin.offsetHeight; // how far you scroll while it is pinned
+    const p = dist > 0 ? clamp((header.offsetHeight - r.top) / dist, 0, 1) : 0;
+    const idx = Math.min(
+      processSteps.length - 1,
+      Math.floor(p * processSteps.length),
+    );
+    if (idx === processIdx) return;
+    processIdx = idx;
+    processSteps.forEach((step, i) => {
+      step.classList.toggle("is-active", i === idx);
+      step.classList.toggle("is-past", i < idx);
+    });
+    if (processNow) processNow.textContent = String(idx + 1).padStart(2, "0");
+  }
+
+  /* ---------- Header state + scroll progress ---------- */
   function onScroll() {
     const y = window.scrollY;
     header.classList.toggle("is-scrolled", y > 8);
@@ -157,16 +254,8 @@
     if (progress && max > 0)
       progress.style.transform = `scaleX(${Math.min(y / max, 1)})`;
 
-    // Process line fills as you scroll past it
-    if (processList) {
-      const r = processList.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = Math.min(Math.max((vh * 0.65 - r.top) / r.height, 0), 1);
-      processList.style.setProperty("--p", p.toFixed(3));
-      $$("[data-step]", processList).forEach((step, i, all) => {
-        step.classList.toggle("is-active", p >= i / all.length + 0.02);
-      });
-    }
+    updateProcess();
+    updateProjectFx();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
@@ -195,17 +284,22 @@
     if (e.matches) setMenu(false);
   });
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll ----------
+     .is-in  = the reveal animation plays
+     .is-done = added after the animation finished, so hover / focus lifts work without the stagger delay */
   const revealEls = $$(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("is-in"));
+    revealEls.forEach((el) => el.classList.add("is-in", "is-done"));
   } else {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
+            const el = entry.target;
+            el.classList.add("is-in");
+            const delay = parseFloat(el.style.getPropertyValue("--d")) || 0;
+            setTimeout(() => el.classList.add("is-done"), 1300 + delay);
+            io.unobserve(el);
           }
         });
       },
@@ -374,6 +468,17 @@
         pair.classList.remove("is-tilting");
         pair.style.setProperty("--ry", "0deg");
         pair.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
+
+  /* ---------- DESKTOP: services card glow follows the mouse ---------- */
+  if (finePointer && !reduceMotion) {
+    $$(".service-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--gx", e.clientX - r.left + "px");
+        card.style.setProperty("--gy", e.clientY - r.top + "px");
       });
     });
   }

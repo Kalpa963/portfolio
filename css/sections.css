@@ -70,6 +70,48 @@ body {
     transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
 }
 
+/* Reveal FIX: once a card has finished its reveal (main.js adds .is-done),
+   the stagger delay is removed and the hover / "in the middle of the screen"
+   lift works again. Before this, the reveal rule (.js .reveal.is-in) was
+   stronger than the card's own hover rule, so the lift never happened. */
+.js .reveal.is-done {
+    transition-delay: 0ms;
+}
+
+.js .service-card.reveal.is-done,
+.js .app-card.reveal.is-done,
+.js .problem-item.reveal.is-done {
+    transition: transform .4s var(--ease), border-color .3s, background .3s, opacity .3s;
+}
+
+.js .service-card.reveal.is-in:hover,
+.js .service-card.reveal.is-in.is-focus,
+.js .app-card.reveal.is-in:hover,
+.js .app-card.reveal.is-in.is-focus {
+    transform: translateY(-4px);
+}
+
+/* Section heading: accent line draws itself when the heading appears */
+.section-head h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform-origin: 0 50%;
+}
+
+.js .section-head h2::after {
+    transform: scaleX(0);
+    transition: transform .9s var(--ease) .35s;
+}
+
+.js .section-head.is-in h2::after {
+    transform: none;
+}
+
 /* ---------- 01 HEADER / NAV ---------- */
 .site-header {
     position: fixed;
@@ -309,8 +351,9 @@ body {
     }
 }
 
-/* Word-by-word headline reveal */
-.w {
+/* Word-by-word headline reveal (.w = hero headline, .cw = closing CTA headline) */
+.w,
+.cw {
     display: inline-block;
     overflow: hidden;
     vertical-align: bottom;
@@ -318,7 +361,8 @@ body {
     margin-bottom: -0.12em;
 }
 
-.w>span {
+.w>span,
+.cw>span {
     display: inline-block;
 }
 
@@ -329,6 +373,17 @@ body {
 }
 
 .is-ready .w>span {
+    transform: none;
+}
+
+/* CTA headline: words rise in when the CTA box scrolls into view */
+.js .cw>span {
+    transform: translateY(110%);
+    transition: transform .9s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms + 250ms);
+}
+
+.js .cta.is-in .cw>span {
     transform: none;
 }
 
@@ -437,6 +492,38 @@ body {
 @media (min-width: 960px) {
     .hero-grid {
         grid-template-columns: 1.1fr 0.9fr;
+    }
+}
+
+/* PHONE + TABLET (one-column hero): text first, then the image,
+   then both CTA buttons under the image, then the availability line.
+   display: contents lets the text block's children be re-ordered around the image. */
+@media (max-width: 959px) {
+    .hero-grid {
+        gap: 20px;
+    }
+
+    .hero-text {
+        display: contents;
+    }
+
+    .hero-grid .status-dot,
+    .hero-grid h1,
+    .hero-grid .hero-sub {
+        order: 1;
+    }
+
+    .hero-grid .pair {
+        order: 2;
+        margin-block: 20px 12px;
+    }
+
+    .hero-grid .hero-actions {
+        order: 3;
+    }
+
+    .hero-grid .avail {
+        order: 4;
     }
 }
 
@@ -694,7 +781,7 @@ body {
     transform: scale(1.04);
 }
 
-/* 3D tilt (JS sets --rx / --ry from the mouse position) */
+/* 3D tilt (JS sets --rx / --ry: from the mouse on laptop, from your scrolling on phone) */
 .project-visual {
     perspective: 1200px;
 }
@@ -706,6 +793,53 @@ body {
 
 .project-visual .pair.is-tilting {
     transition: transform .12s linear;
+}
+
+/* Work animations (laptop + phone): devices pop in, chips arrive one by one */
+.js .project .device--laptop {
+    opacity: 0;
+    transform: translateY(36px) scale(0.94);
+    transition: opacity .9s var(--ease) .1s, transform 1s var(--ease) .1s;
+}
+
+.js .project .device--phone {
+    opacity: 0;
+    transform: translate(40px, 20px);
+    transition: opacity .9s var(--ease) .35s, transform 1s var(--ease) .35s;
+}
+
+.js .project .project-visual.is-in .device--laptop,
+.js .project .project-visual.is-in .device--phone {
+    opacity: 1;
+    transform: none;
+}
+
+.project-info .chips li:nth-child(1) {
+    --ci: 0;
+}
+
+.project-info .chips li:nth-child(2) {
+    --ci: 1;
+}
+
+.project-info .chips li:nth-child(3) {
+    --ci: 2;
+}
+
+.project-info .chips li:nth-child(4) {
+    --ci: 3;
+}
+
+.js .project-info.reveal .chips li {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .5s var(--ease), transform .5s var(--ease);
+    transition-delay: calc(var(--ci, 0) * 70ms + 350ms);
+}
+
+.js .project-info.reveal.is-in .chips li {
+    opacity: 1;
+    transform: none;
 }
 
 @media (max-width: 719px) {
@@ -753,6 +887,31 @@ body {
 
     .project:nth-of-type(even) .project-visual {
         order: 2;
+    }
+}
+
+/* PHONE + TABLET: more space between the cards, and the same stacking effect.
+   main.js adds .can-stack only when a card fits on the screen (otherwise its button would be cut off).
+   --cover (0 to 1) is set by main.js: the card below shrinks slightly when the next one slides over it. */
+@media (max-width: 899px) {
+    .project {
+        margin-bottom: 32px;
+    }
+
+    .project:nth-of-type(2) {
+        --n: 1;
+    }
+
+    .project:nth-of-type(3) {
+        --n: 2;
+    }
+
+    .project-stack.can-stack .project {
+        position: sticky;
+        top: calc(var(--header-h) + 10px + var(--n, 0) * 14px);
+        box-shadow: 0 -20px 50px -28px rgba(0, 0, 0, 0.9);
+        transform: scale(calc(1 - var(--cover, 0) * 0.045));
+        transform-origin: 50% 0;
     }
 }
 
@@ -826,6 +985,21 @@ body {
     transform: scale(1.05);
 }
 
+/* Apps: image settles from a slight zoom when the card appears */
+.js .app-card .app-media img {
+    transform: scale(1.15);
+    transition: transform 1.2s var(--ease);
+}
+
+.js .app-card.is-in .app-media img {
+    transform: scale(1);
+}
+
+.js .app-card.is-in:hover .app-media img,
+.js .app-card.is-in.is-focus .app-media img {
+    transform: scale(1.05);
+}
+
 .app-body {
     display: grid;
     gap: 8px;
@@ -893,6 +1067,11 @@ body {
     color: var(--accent);
 }
 
+.problem-item:hover,
+.problem-item.is-focus {
+    border-top-color: var(--accent);
+}
+
 .problem-closer {
     margin-top: clamp(32px, 6vw, 64px);
     font-family: var(--font-display);
@@ -901,6 +1080,32 @@ body {
     line-height: 1.3;
     letter-spacing: -0.01em;
     max-width: 32ch;
+}
+
+/* PHONE: more air between the three points, slightly bigger text */
+@media (max-width: 719px) {
+    .problem-grid {
+        gap: 40px;
+    }
+
+    .problem-item {
+        padding-top: 24px;
+        column-gap: 18px;
+        row-gap: 10px;
+    }
+
+    .problem-num {
+        font-size: 3.25rem;
+    }
+
+    .problem-item h3 {
+        font-size: 1.375rem;
+    }
+
+    .problem-item p {
+        font-size: 1rem;
+        max-width: none;
+    }
 }
 
 @media (min-width: 860px) {
@@ -945,6 +1150,9 @@ body {
 }
 
 .service-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
     gap: 8px;
     align-content: start;
@@ -953,6 +1161,38 @@ body {
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     transition: border-color .3s, transform .4s var(--ease), background .3s;
+}
+
+/* Glow that follows the mouse on laptop (JS sets --gx / --gy), and sits at the top on phone when the card is in focus */
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), var(--accent-glow), transparent 70%);
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.service-card:hover::before,
+.service-card.is-focus::before {
+    opacity: 1;
+}
+
+/* PHONE: more space between the cards and inside them */
+@media (max-width: 719px) {
+    .services-grid {
+        gap: 18px;
+    }
+
+    .service-card {
+        padding: 24px;
+        gap: 10px;
+    }
+
+    .service-card p:last-child {
+        font-size: 1rem;
+    }
 }
 
 @media (min-width: 720px) {
@@ -1000,70 +1240,175 @@ body {
     font-size: var(--fs-small);
 }
 
-/* ---------- 06 PROCESS ---------- */
-.process-list {
-    --p: 0;
-    position: relative;
+/* ---------- 06 PROCESS (pinned on screen, driven by scrolling) ---------- */
+.process-pin {
     display: grid;
     gap: 28px;
+}
+
+.process-pin .section-head {
+    margin-bottom: 0;
+}
+
+.process-count {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.process-count span {
+    color: var(--accent);
+}
+
+.process-list {
+    display: grid;
     margin: 0;
-    padding: 0 0 0 52px;
+    padding: 0;
     list-style: none;
-}
-
-/* Track (::before) and fill (::after); JS sets --p from 0 to 1 while scrolling */
-.process-list::before,
-.process-list::after {
-    content: "";
-    position: absolute;
-    left: 15px;
-    top: 8px;
-    width: 2px;
-}
-
-.process-list::before {
-    bottom: 8px;
-    background: var(--line);
-}
-
-.process-list::after {
-    height: calc((100% - 16px) * var(--p));
-    background: var(--accent);
 }
 
 .process-step {
     position: relative;
     display: grid;
-    gap: 6px;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+    padding-bottom: 26px;
+}
+
+.process-step:last-child {
+    padding-bottom: 0;
+}
+
+/* Vertical line between two dots: ::before is the track, ::after is the fill */
+.process-step:not(:last-child)::before,
+.process-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 25px;
+    top: 60px;
+    bottom: 8px;
+    width: 2px;
+}
+
+.process-step:not(:last-child)::before {
+    background: var(--line);
+}
+
+.process-step:not(:last-child)::after {
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform .6s var(--ease);
+}
+
+.process-step.is-past::after {
+    transform: scaleY(1);
 }
 
 .process-dot {
-    position: absolute;
-    left: -52px;
-    top: 0;
-    width: 32px;
-    height: 32px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     background: var(--bg);
     border: 1px solid var(--line-strong);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
     color: var(--muted);
-    transition: background .4s, color .4s, border-color .4s;
+    transition: background .4s, color .4s, border-color .4s, box-shadow .4s, transform .4s var(--ease);
+}
+
+.process-dot svg {
+    width: 22px;
+    height: 22px;
+}
+
+.process-step.is-past .process-dot {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
 .process-step.is-active .process-dot {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
+    box-shadow: 0 0 0 8px var(--accent-glow);
+    transform: scale(1.08);
 }
 
-.process-step p {
+.process-body {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding-top: 4px;
+}
+
+.process-no {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.process-more {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+
+.process-more p {
+    min-height: 0;
+    overflow: hidden;
     color: var(--muted);
-    max-width: 34ch;
+    max-width: 36ch;
     font-size: var(--fs-small);
+}
+
+/* Pinned mode (only when JS runs and motion is allowed) */
+.js .process-track:not(.is-static) {
+    height: 360vh;
+}
+
+.js .process-track:not(.is-static) .process-pin {
+    position: sticky;
+    top: var(--header-h);
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+    align-content: center;
+}
+
+.js .process-track:not(.is-static) .process-step {
+    opacity: 0.32;
+    transition: opacity .5s var(--ease);
+}
+
+.js .process-track:not(.is-static) .process-step.is-past {
+    opacity: 0.5;
+}
+
+.js .process-track:not(.is-static) .process-step.is-active {
+    opacity: 1;
+}
+
+.js .process-track:not(.is-static) .process-step h3 {
+    font-size: 1.25rem;
+    transition: font-size .5s var(--ease);
+}
+
+.js .process-track:not(.is-static) .process-step.is-active h3 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+}
+
+.js .process-track:not(.is-static) .process-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows .6s var(--ease), opacity .5s var(--ease);
+}
+
+.js .process-track:not(.is-static) .process-step.is-active .process-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
 }
 
 .process-chip {
@@ -1076,36 +1421,40 @@ body {
     font-size: var(--fs-small);
 }
 
+/* Short phones: tighter, so the whole pinned block still fits on one screen */
+@media (max-height: 700px) {
+    .process-pin {
+        gap: 18px;
+    }
+
+    .process-step {
+        padding-bottom: 16px;
+    }
+
+    .process-more p {
+        font-size: 0.875rem;
+    }
+}
+
 @media (min-width: 900px) {
-    .process-list {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 32px;
-        padding: 64px 0 0;
+    .process-pin {
+        grid-template-columns: 0.9fr 1.1fr;
+        column-gap: 72px;
+        align-items: center;
     }
 
-    .process-list::before,
-    .process-list::after {
-        left: 0;
-        top: 15px;
-        height: 2px;
+    .process-step {
+        column-gap: 24px;
+        padding-bottom: 32px;
     }
 
-    .process-list::before {
-        right: 0;
-        bottom: auto;
-    }
-
-    .process-list::after {
-        width: calc(100% * var(--p));
-    }
-
-    .process-dot {
-        left: 0;
-        top: -64px;
-    }
-
-    .process-step p {
+    .process-more p {
         font-size: var(--fs-body);
+        max-width: 44ch;
+    }
+
+    .js .process-track:not(.is-static) .process-step.is-active h3 {
+        font-size: clamp(2rem, 3.4vw, 2.75rem);
     }
 
     .process-chip {

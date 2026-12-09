@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# FILL: replace YOUR-DOMAIN with your real address
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://portfolio.bykalpa.workers.dev/sitemap.xml
