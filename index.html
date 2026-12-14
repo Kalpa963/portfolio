@@ -5,30 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- ===== SEO =====
-         Live address: https://portfolio.bykalpa.workers.dev/
-         (used in canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt) -->
-    <title>Kalpa | Freelance Web Designer &amp; Developer</title>
+    <!-- ===== SEO ===== -->
+    <title>Kalpa Portfolio | Freelance Web Designer &amp; Frontend Developer</title>
     <meta name="description"
-        content="Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies. Let's discuss your project.">
+        content="Official portfolio of Kalpa — freelance web designer and frontend developer building fast, mobile-first websites for local businesses, creators, and agencies.">
     <link rel="canonical" href="https://portfolio.bykalpa.workers.dev/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#0C0D10">
     <meta name="author" content="Kalpa">
+    <meta name="google-site-verification" content="5XMBdHsgdD-RMHL6-vXobQItsHm6gqLVFfu-7nCFWx0" />
 
     <!-- Social share card -->
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Kalpa">
-    <meta property="og:title" content="Kalpa | Freelance Web Designer &amp; Developer">
+    <meta property="og:site_name" content="Kalpa Portfolio">
+    <meta property="og:title" content="Kalpa Portfolio | Freelance Web Designer &amp; Developer">
     <meta property="og:description"
-        content="Fast, mobile-first websites for local businesses, creators and agencies. One clear page, one clear action.">
+        content="Fast, mobile-first websites for local businesses, creators, and agencies. Explore selected web design and frontend projects by Kalpa.">
     <meta property="og:url" content="https://portfolio.bykalpa.workers.dev/">
     <meta property="og:image" content="https://portfolio.bykalpa.workers.dev/assets/img/og.png">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-    <!-- Lets CSS animate things only when JS runs (no-JS visitors still see everything) -->
+    <!-- Progressive enhancement hook -->
     <script>document.documentElement.classList.add("js");</script>
 
     <!-- Fonts: Bricolage Grotesque (headings), Figtree (body), JetBrains Mono (labels) -->
@@ -38,28 +37,36 @@
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
         rel="stylesheet">
 
+    <!-- Ensure filenames match disk exactly (tokens.css vs token.css) -->
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/sections.css">
 
-    <!-- Structured data (no fake ratings or reviews on purpose) -->
+    <!-- Structured data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebSite",
-          "name": "Kalpa",
+          "@id": "https://portfolio.bykalpa.workers.dev/#website",
+          "name": "Kalpa Portfolio",
+          "alternateName": "ByKalpa",
           "url": "https://portfolio.bykalpa.workers.dev/"
         },
         {
           "@type": "Person",
+          "@id": "https://portfolio.bykalpa.workers.dev/#person",
           "name": "Kalpa",
-          "jobTitle": "Freelance Web Designer & Developer",
+          "jobTitle": "Freelance Web Designer & Frontend Developer",
           "url": "https://portfolio.bykalpa.workers.dev/",
-          "description": "Freelance web designer and developer building fast, mobile-first websites for local businesses, creators and agencies.",
-          "knowsAbout": ["Web design", "Web development", "Landing pages", "Mobile-first design", "HTML", "CSS", "JavaScript", "React"],
-          "sameAs": []
+          "image": "https://portfolio.bykalpa.workers.dev/assets/img/og.png",
+          "description": "Freelance web designer and frontend developer building fast, mobile-first websites for local businesses, creators and agencies.",
+          "knowsAbout": ["Web design", "Frontend web development", "Landing pages", "Mobile-first design", "HTML", "CSS", "JavaScript", "React"],
+          "sameAs": [
+            "https://github.com/YOUR_GITHUB_USERNAME",
+            "https://www.youtube.com/@YOUR_CHANNEL_HANDLE"
+          ]
         }
       ]
     }
@@ -111,9 +118,8 @@
 
                         <!-- The visible line "scrambles" in via JS; the sr-only copy is what screen readers and search engines read -->
                         <p class="status-dot hero-fade" style="--d:0ms">
-                            <span class="sr-only">Freelance web designer &amp; developer · Working remotely</span>
-                            <span aria-hidden="true" data-scramble>Freelance web designer &amp; developer · Working
-                                remotely</span>
+                            <span class="sr-only">Kalpa — Freelance web designer &amp; developer portfolio</span>
+                            <span aria-hidden="true" data-scramble>Kalpa — Web design &amp; dev portfolio</span>
                         </p>
 
                         <h1 id="hero-title">
@@ -631,7 +637,8 @@
             <div class="footer-top">
                 <div class="footer-col footer-brand">
                     <a href="#top" class="logo">KALPA<span>.</span></a>
-                    <p>Freelance web designer &amp; developer. Fast, mobile-first websites for local businesses,
+                    <p>Web design &amp; development portfolio by Kalpa. Fast, mobile-first websites for local
+                        businesses,
                         creators and agencies.</p>
                 </div>
 
